@@ -1,0 +1,191 @@
+/* General reset and app container for global styling */
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.app-container {
+  background-color: #121212;
+  /* Dark background */
+  min-height: 100vh;
+  color: #e0e0e0;
+  font-family: 'Roboto', sans-serif;
+}
+
+/* Header and Search Section */
+.search-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 20px;
+  background: linear-gradient(135deg, #1f1c2c, #9287a1);
+  /* Dark gradient */
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  animation: fadeIn 0.8s ease-out;
+}
+
+.heading {
+  color: #e91e63;
+  /* Accent color */
+  margin-bottom: 25px;
+  text-align: center;
+  font-size: 2.5rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  animation: slideDown 0.6s ease-out;
+}
+
+.search-form {
+  display: flex;
+  width: 100%;
+  max-width: 500px;
+  animation: slideUp 0.6s ease-out 0.2s both;
+}
+
+
+/* Movie Cards Container */
+.movies-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 20px;
+  width: 90%; /* Adjust container width for better spacing */
+  margin: 0 auto;
+}
+
+.movie-card {
+  width: 100%; /* Default to 100% for mobile */
+  max-width: 300px; /* Set a maximum width for consistency on larger screens */
+  flex-basis: calc(25% - 20px); /* This handles the 4-column layout on wide screens */
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #ffffff;
+  transition: transform 0.8s ease-in-out, box-shadow 0.3s;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.movie-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+}
+
+.show-more-container {
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.8s ease-out;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive styles */
+@media (max-width: 600px) {
+  .search-form {
+    flex-direction: column;
+  }
+
+  .search-input {
+    border-radius: 8px !important;
+    margin-bottom: 10px;
+  }
+
+  .search-button {
+    border-radius: 8px !important;
+    width: 100%;
+  }
+
+  .movies-container {
+    grid-template-columns: 1fr;
+    padding: 20px 15px;
+  }
+
+  .heading {
+    font-size: 2rem;
+  }
+
+  .search-container {
+    padding: 20px 15px;
+    margin: 15px;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+  .movies-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1200px) {
+  .movies-container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1201px) {
+  .movies-container {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Hover effects for cards */
+.movie-card:hover .MuiCardMedia-root {
+  transform: scale(1.08);
+}
+
+/* Loading animation */
+@keyframes pulse {
+  0% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+.MuiCircularProgress-root {
+  animation: pulse 1.5s ease-in-out infinite;
+}
